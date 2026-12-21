@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Élégance Boutique</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>ÉLÉGANCE<span>.</span></h2>
+
+        <nav>
+            <a href="#home">Accueil</a>
+            <a href="#products">Collection</a>
+            <a href="#about">À propos</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button onclick="showCart()">
+        Panier (<span id="cart-count">0</span>)
+    </button>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <p class="subtitle">NOUVELLE COLLECTION 2026</p>
+            <h1>Le style qui<br><span>vous ressemble.</span></h1>
+            <p>Découvrez notre sélection de vêtements élégants et modernes.</p>
+            <a href="#products" class="btn">Découvrir la collection</a>
+        </div>
+
+        <div class="hero-img">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900" alt="Collection mode">
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <p class="subtitle">NOTRE SÉLECTION</p>
+        <h2>Nos produits</h2>
+
+        <div class="product-container">
+
+            <div class="product">
+                <img src="https://i.pinimg.com/736x/29/29/dd/2929ddc4074a16a999d110daca7667ed.jpg">
+                <h3>Robe hijab</h3>
+                <p>299 DH</p>
+                <button onclick="addToCart('Robe hijab',299)">Ajouter au panier</button>
+            </div>
+
+            <div class="product">
+                <img src="https://i.pinimg.com/originals/a2/4c/73/a24c73cd7995dd5ba33c0f7a7b49b1cc.png">
+                <h3>Robe</h3>
+                <p>250 DH</p>
+                <button onclick="addToCart('Robe ',250)">Ajouter au panier</button>
+            </div>
+
+            <div class="product">
+                <img src="https://i.pinimg.com/originals/df/f8/e1/dff8e163ad8fa476e1ee2b515f2287e5.png">
+                <h3>Chemise</h3>
+                <p>150 DH</p>
+                <button onclick="addToCart('Chemise ',150)">Ajouter au panier</button>
+            </div>
+
+            <div class="product">
+                <img src="https://i.pinimg.com/originals/78/68/98/7868988bfe8c7ca73778fb40f19b025b.png">
+                <h3>Jean</h3>
+                <p>150 DH</p>
+                <button onclick="addToCart('Jean',150)">Ajouter au panier</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>À propos de nous</h2>
+        <p>Élégance Boutique vous propose une collection moderne, chic et confortable.</p>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Contactez-nous</h2>
+        <p>Vous avez une question ? Contactez notre boutique.</p>
+        <a href="https://wa.me/212600000000" class="btn">WhatsApp</a>
+    </section>
+
+    <footer>
+        <h2>ÉLÉGANCE.</h2>
+        <p>© 2026 Élégance Boutique - Tous droits réservés.</p>
+    </footer>
+
+    <div id="cart" class="cart">
+        <button onclick="closeCart()" class="close">×</button>
+        <h2>Votre panier</h2>
+        <div id="cart-items"></div>
+        <h3>Total : <span id="total">0</span> DH</h3>
+        <button onclick="orderWhatsApp()">Commander sur WhatsApp</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
