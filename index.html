@@ -1,105 +1,145 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Élégance Boutique</title>
+    <meta name="theme-color" content="#fff8fa">
+    <meta name="description" content="Découvrez la collection Élégance Boutique : des pièces modernes, chics et confortables.">
+    <title>Élégance Boutique — La mode avec grâce</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+    <header class="site-header">
+        <a class="brand" href="#home" aria-label="Élégance Boutique, accueil">
+            ÉLÉGANCE<span>.</span>
+            <small>MAISON DE MODE</small>
+        </a>
 
-    <header>
-        <h2>ÉLÉGANCE<span>.</span></h2>
-
-        <nav>
+        <nav aria-label="Navigation principale">
             <a href="#home">Accueil</a>
             <a href="#products">Collection</a>
             <a href="#about">À propos</a>
             <a href="#contact">Contact</a>
         </nav>
 
-        <button onclick="showCart()">
-        Panier (<span id="cart-count">0</span>)
-    </button>
+        <button class="cart-trigger" id="cart-trigger" type="button" onclick="showCart()" aria-controls="cart" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 2-1.6L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+            <span>Panier</span>
+            <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+        </button>
     </header>
 
-    <section class="hero" id="home">
-        <div class="hero-text">
-            <p class="subtitle">NOUVELLE COLLECTION 2026</p>
-            <h1>Le style qui<br><span>vous ressemble.</span></h1>
-            <p>Découvrez notre sélection de vêtements élégants et modernes.</p>
-            <a href="#products" class="btn">Découvrir la collection</a>
-        </div>
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-copy">
+                <p class="eyebrow"><span></span> NOUVELLE COLLECTION 2026</p>
+                <h1>Le style qui<br><em>vous ressemble.</em></h1>
+                <p class="hero-description">Des pièces choisies avec soin, pour révéler votre élégance au quotidien.</p>
+                <a href="#products" class="button button-dark">Découvrir la collection <span aria-hidden="true">↗</span></a>
+                <p class="hero-note">ÉLÉGANCE INTEMPORELLE · DEPUIS TOUJOURS</p>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900" alt="Une sélection de pièces de mode élégantes">
+                <div class="image-caption"><span>01</span><span>Le charme des beaux jours</span></div>
+                <span class="hero-stamp" aria-hidden="true">E<br><i>✦</i></span>
+            </div>
+            <span class="hero-side-note" aria-hidden="true">ÉLÉGANCE, EN TOUTE SIMPLICITÉ</span>
+        </section>
 
-        <div class="hero-img">
-            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900" alt="Collection mode">
-        </div>
-    </section>
-
-    <section class="products" id="products">
-        <p class="subtitle">NOTRE SÉLECTION</p>
-        <h2>Nos produits</h2>
-
-        <div class="product-container">
-
-            <div class="product">
-                <img src="https://i.pinimg.com/736x/29/29/dd/2929ddc4074a16a999d110daca7667ed.jpg">
-                <h3>Robe hijab</h3>
-                <p>299 DH</p>
-                <button onclick="addToCart('Robe hijab',299)">Ajouter au panier</button>
+        <section class="products section-wrap" id="products">
+            <div class="section-heading">
+                <p class="eyebrow"><span></span> NOTRE SÉLECTION</p>
+                <h2>Des essentiels <em>à aimer.</em></h2>
+                <p>Une sélection pensée pour vous accompagner avec élégance.</p>
             </div>
 
-            <div class="product">
-                <img src="https://i.pinimg.com/originals/a2/4c/73/a24c73cd7995dd5ba33c0f7a7b49b1cc.png">
-                <h3>Robe</h3>
-                <p>250 DH</p>
-                <button onclick="addToCart('Robe ',250)">Ajouter au panier</button>
+            <div class="product-container">
+                <article class="product">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Robe hijab élégante" loading="lazy">
+                        <span class="product-label">LE COUP DE CŒUR</span>
+                    </div>
+                    <div class="product-info">
+                        <div><h3>Robe hijab</h3><p class="product-price">299 DH</p></div>
+                        <button type="button" class="add-button" onclick="addToCart('Robe hijab',299)" aria-label="Ajouter Robe hijab au panier">+</button>
+                    </div>
+                    <button class="product-cta" type="button" onclick="addToCart('Robe hijab',299)">Ajouter au panier <span aria-hidden="true">↗</span></button>
+                </article>
+
+                <article class="product">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Robe de la collection" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <div><h3>Robe</h3><p class="product-price">250 DH</p></div>
+                        <button type="button" class="add-button" onclick="addToCart('Robe',250)" aria-label="Ajouter Robe au panier">+</button>
+                    </div>
+                    <button class="product-cta" type="button" onclick="addToCart('Robe',250)">Ajouter au panier <span aria-hidden="true">↗</span></button>
+                </article>
+
+                <article class="product">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1603252110481-7ba873bf42ab?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Chemise de la collection" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <div><h3>Chemise</h3><p class="product-price">150 DH</p></div>
+                        <button type="button" class="add-button" onclick="addToCart('Chemise',150)" aria-label="Ajouter Chemise au panier">+</button>
+                    </div>
+                    <button class="product-cta" type="button" onclick="addToCart('Chemise',150)">Ajouter au panier <span aria-hidden="true">↗</span></button>
+                </article>
+
+                <article class="product">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Jean de la collection" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <div><h3>Jean</h3><p class="product-price">150 DH</p></div>
+                        <button type="button" class="add-button" onclick="addToCart('Jean',150)" aria-label="Ajouter Jean au panier">+</button>
+                    </div>
+                    <button class="product-cta" type="button" onclick="addToCart('Jean',150)">Ajouter au panier <span aria-hidden="true">↗</span></button>
+                </article>
             </div>
+        </section>
 
-            <div class="product">
-                <img src="https://i.pinimg.com/originals/df/f8/e1/dff8e163ad8fa476e1ee2b515f2287e5.png">
-                <h3>Chemise</h3>
-                <p>150 DH</p>
-                <button onclick="addToCart('Chemise ',150)">Ajouter au panier</button>
+        <section class="about" id="about">
+            <div class="about-mark" aria-hidden="true">E<span>.</span></div>
+            <div class="about-copy">
+                <p class="eyebrow"><span></span> NOTRE HISTOIRE</p>
+                <h2>La beauté d’être<br><em>soi-même.</em></h2>
+                <p>Élégance Boutique vous propose une collection moderne, chic et confortable. Chaque pièce est choisie pour vous faire sentir belle, confiante et pleinement vous-même.</p>
+                <a href="#products" class="text-link">Explorer la collection <span aria-hidden="true">→</span></a>
             </div>
+            <div class="about-decoration" aria-hidden="true">E</div>
+        </section>
 
-            <div class="product">
-                <img src="https://i.pinimg.com/originals/78/68/98/7868988bfe8c7ca73778fb40f19b025b.png">
-                <h3>Jean</h3>
-                <p>150 DH</p>
-                <button onclick="addToCart('Jean',150)">Ajouter au panier</button>
-            </div>
+        <section class="contact" id="contact">
+            <p class="eyebrow"><span></span> UN MOT POUR NOUS ?</p>
+            <h2>Nous sommes là<br><em>pour vous.</em></h2>
+            <p>Vous avez une question ? Contactez notre boutique, nous serons ravis de vous répondre.</p>
+            <a href="https://wa.me/212600000000" class="button button-light">Parlons sur WhatsApp <span aria-hidden="true">↗</span></a>
+            <span class="contact-flower" aria-hidden="true">✳</span>
+        </section>
+    </main>
 
-        </div>
-    </section>
-
-    <section class="about" id="about">
-        <h2>À propos de nous</h2>
-        <p>Élégance Boutique vous propose une collection moderne, chic et confortable.</p>
-    </section>
-
-    <section class="contact" id="contact">
-        <h2>Contactez-nous</h2>
-        <p>Vous avez une question ? Contactez notre boutique.</p>
-        <a href="https://wa.me/212600000000" class="btn">WhatsApp</a>
-    </section>
-
-    <footer>
-        <h2>ÉLÉGANCE.</h2>
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="#home">ÉLÉGANCE<span>.</span><small>MAISON DE MODE</small></a>
         <p>© 2026 Élégance Boutique - Tous droits réservés.</p>
+        <a class="back-to-top" href="#home">Retour en haut ↑</a>
     </footer>
 
-    <div id="cart" class="cart">
-        <button onclick="closeCart()" class="close">×</button>
-        <h2>Votre panier</h2>
-        <div id="cart-items"></div>
-        <h3>Total : <span id="total">0</span> DH</h3>
-        <button onclick="orderWhatsApp()">Commander sur WhatsApp</button>
-    </div>
+    <button class="cart-backdrop" id="cart-backdrop" type="button" onclick="closeCart()" aria-label="Fermer le panier"></button>
+    <aside id="cart" class="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1" aria-hidden="true">
+        <div class="cart-header">
+            <div><p class="eyebrow"><span></span> VOTRE SÉLECTION</p><h2 id="cart-title">Votre panier</h2></div>
+            <button onclick="closeCart()" class="close" type="button" aria-label="Fermer le panier">×</button>
+        </div>
+        <div id="cart-items" aria-live="polite"></div>
+        <div class="cart-summary">
+            <h3>Total <span><span id="total">0</span> DH</span></h3>
+            <button class="order-button" type="button" onclick="orderWhatsApp()">Commander sur WhatsApp <span aria-hidden="true">↗</span></button>
+        </div>
+    </aside>
 
     <script src="script.js"></script>
 </body>
-
 </html>
